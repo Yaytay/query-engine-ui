@@ -11,7 +11,7 @@
     "coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@formio/js": "^5.7.1",
+    "@formio/js": "^5.7.2",
     "@formio/react": "^6.2.2",
     "@mui/system": "^9.5.0",
     "@mui/x-tree-view": "^9.18.0",
