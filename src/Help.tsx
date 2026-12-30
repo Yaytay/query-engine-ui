@@ -114,7 +114,9 @@ function Help(props : HelpProps) {
   const handleSelect = (_: React.SyntheticEvent | null, itemId: string | null) => {
     if (itemId) {
       setSelected(itemId)
-      fileSelected(itemId)
+      if (!isDirectoryPath(props.docs, itemId)) {
+        fileSelected(itemId);
+      }
     } else {
       setSelected('')
       fileSelected('')
@@ -128,6 +130,16 @@ function Help(props : HelpProps) {
   const isDocFile = (n : components["schemas"]["DocNode"]) : n is components["schemas"]["DocFile"] => {
     return ! Array.isArray(n.children);
   }
+
+  const isDirectoryPath = (node : components["schemas"]["DocNode"], path : string) : boolean => {
+    if (!Array.isArray(node.children)) {
+      return false;
+    }
+    if (node.path === path) {
+      return true;
+    }
+    return node.children.some((child : components["schemas"]["DocNode"]) => isDirectoryPath(child, path));
+  };
 
   const renderTree = (node : components["schemas"]["DocNode"]) => {
     if (isDocFile(node)) {
