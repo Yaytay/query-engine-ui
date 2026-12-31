@@ -64,7 +64,7 @@ function Help(props : HelpProps) {
         hidden={value !== index}
         id={`simple-tabpanel-${index}`}
         aria-labelledby={`simple-tab-${index}`}
-        style={{ height: 'calc(100% - 55px)', overflowY: 'auto' }}
+        style={{ flex: '1 1 0', minHeight: 0, overflow: 'auto' }}
         {...other}
       >
         {value === index && (
@@ -161,8 +161,8 @@ function Help(props : HelpProps) {
     <div className="h-full flex">
       {displayDrawer && (
         <>
-          <div style={{ width: drawerWidth }} className="h-full box-border " >
-            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+          <div style={{ width: drawerWidth }} className="h-full box-border flex flex-col min-h-0 shrink-0" >
+            <Box sx={{ flexShrink: 0, borderBottom: 1, borderColor: 'divider' }}>
               <Tabs value={0} >
                 <Tab label="Files" />
               </Tabs>
@@ -180,7 +180,7 @@ function Help(props : HelpProps) {
                   selectedItems={selected}
                   onExpandedItemsChange={handleToggle}
                   onSelectedItemsChange={handleSelect}
-                  sx={{ height: '100%', flexGrow: 1, maxWidth: 400, overflowY: 'auto' }}
+                  sx={{ maxWidth: '100%' }}
                 >
                   {props.docs.children && props.docs.children.map((node : components["schemas"]["DocNode"]) => renderTree(node))}
                 </SimpleTreeView>

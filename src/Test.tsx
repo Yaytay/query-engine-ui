@@ -76,7 +76,7 @@ function TabPanel({ children, value, index, ...other } : TabPanelProps) {
       hidden={value !== index}
       id={`simple-tabpanel-${index}`}
       aria-labelledby={`simple-tab-${index}`}
-      style={{ height: 'calc(100% - 55px)', overflowY: 'auto' }}
+      style={{ flex: '1 1 0', minHeight: 0, overflow: 'auto' }}
       {...other}
     >
       {value === index && (
@@ -281,7 +281,7 @@ function Test(props : TestProps) {
     <div className="h-full flex qe-test ">
       {displayDrawer && (
         <>
-          <div style={{ width: drawerWidth, minHeight: 0 }} className="flex flex-column" >
+          <div style={{ width: drawerWidth, minHeight: 0 }} className="flex flex-col shrink-0" >
             <Box className="flex-none" sx={{ borderBottom: 1, borderColor: 'divider' }}>
               <Tabs value={tabPanel} onChange={handleChange} >
                 <Tab label="Files" />
@@ -300,7 +300,7 @@ function Test(props : TestProps) {
                   selectedItems={selected}
                   onExpandedItemsChange={handleToggle}
                   onSelectedItemsChange={handleSelect}
-                  sx={{ height: '100%', flexGrow: 1, maxWidth: 400, overflowY: 'auto' }}
+                  sx={{ maxWidth: '100%' }}
                 >
                   {props.available.children.map((node : components["schemas"]["PipelineNode"]) => renderTree(node))}
                 </SimpleTreeView>
@@ -332,7 +332,7 @@ function Test(props : TestProps) {
 
       <Box
         component="main"
-        sx={{ flexGrow: 1, p: 3, width: { sm: `calc(100% - ${drawerWidth}px)` } }}
+        sx={{ flexGrow: 1, minWidth: 0, overflow: 'auto', p: 3, width: { sm: `calc(100% - ${drawerWidth}px)` } }}
       >
         {data && (<pre className="rawDataWrapper">{data}</pre>)}
         {rawHtml && (<div className="rawHtmlData" dangerouslySetInnerHTML={{ __html: rawHtml }} ></div>)}

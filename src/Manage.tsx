@@ -73,6 +73,7 @@ function Manage(props : ManagementProps) {
         hidden={value !== index}
         id={`simple-tabpanel-${index}`}
         aria-labelledby={`simple-tab-${index}`}
+        style={{ flex: '1 1 0', minHeight: 0, overflow: 'auto' }}
         {...other}
       >
         {value === index && (
@@ -111,8 +112,8 @@ function Manage(props : ManagementProps) {
     <div className="h-full flex">
       {displayDrawer && (
         <>
-          <div style={{ width: drawerWidth }} className="h-full box-border " >
-            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+          <div style={{ width: drawerWidth }} className="h-full box-border flex flex-col min-h-0 shrink-0" >
+            <Box sx={{ flexShrink: 0, borderBottom: 1, borderColor: 'divider' }}>
               <Tabs value={0} >
                 <Tab label="Endpoints" />
               </Tabs>
@@ -127,7 +128,7 @@ function Manage(props : ManagementProps) {
                     , endIcon: Article
                   }}
                   onSelectedItemsChange={fileSelected}
-                  sx={{ height: '100%', flexGrow: 1, maxWidth: 400, overflowY: 'auto' }}
+                  sx={{ maxWidth: '100%' }}
                 >
                   {props.endpoints && props.endpoints.map((node) => renderTree(node))}
                 </SimpleTreeView>

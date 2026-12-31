@@ -507,8 +507,8 @@ function Design(props : DesignProps) {
     <div className="h-full flex-auto flex flex-row overflow-hidden" ref={outerBox}>
       {displayFileDrawer && (
         <>
-          <div style={{ width: fileDrawerWidth }} className="box-border " >
-            <div style={{ borderColor: 'divider' }} className="flex border-b">
+          <div style={{ width: fileDrawerWidth }} className="box-border flex flex-col min-h-0 shrink-0" >
+            <div style={{ borderColor: 'divider' }} className="flex border-b shrink-0">
               <div className="flex-auto p-3">
                 FILES
               </div>
@@ -518,7 +518,7 @@ function Design(props : DesignProps) {
                 </IconButton>
               </div>
             </div>
-            <div className="grow flex flex-col" style={{ height: 'calc(100% - 60px)', overflowY: 'auto' }} >
+            <div className="grow min-h-0 overflow-auto" >
               <SimpleTreeView
                 aria-label="file system navigator"
                 slots={{
@@ -530,7 +530,7 @@ function Design(props : DesignProps) {
                 selectedItems={selected}
                 onExpandedItemsChange={handleToggle}
                 onSelectedItemsChange={handleSelect}
-                sx={{ height: '100%', flexGrow: 1, maxWidth: '100%', overflowY: 'auto' }}
+                sx={{ maxWidth: '100%' }}
               >
                 {files && renderTree(files)}
               </SimpleTreeView>

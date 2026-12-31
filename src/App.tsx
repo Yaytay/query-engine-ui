@@ -229,6 +229,7 @@ function App() {
           login={loginFn}
         />
       </div>
+      <div className="flex-1 min-h-0 overflow-auto">
       {displayServiceUnavailable ?
         <div style={{ width: '100%', height: '100%' }}>
           <ServiceUnavailable baseUrl={baseUrl} />
@@ -271,6 +272,7 @@ function App() {
             <Route path='/ui/jwt' element={<Jwt baseUrl={baseUrl} />}></Route>
           </Routes>
       }
+      </div>
     </ThemeProvider>
   );
 }
