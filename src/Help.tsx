@@ -139,7 +139,7 @@ function Help(props : HelpProps) {
     } else {
       const nodeDir = node as components["schemas"]["DocDir"]
       return (
-        <TreeItem key={nodeDir.name} itemId={nodeDir.path} label={nodeDir.name} >
+        <TreeItem key={nodeDir.name} itemId={nodeDir.path} label={nodeDir.name} disableSelection >
           { nodeDir.children && nodeDir.children.map((child : components["schemas"]["DocNode"]) => renderTree(child)) }
         </TreeItem>
       )
