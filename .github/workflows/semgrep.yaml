@@ -4,14 +4,19 @@ on:
   pull_request:
   push:
 
+permissions:
+  contents: read
+
 jobs:
   semgrep:
     runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
 
     steps:
       - uses: actions/checkout@v7
-
-      - uses: returntocorp/semgrep-action@v1
         with:
-          config: p/javascript
-          
+          persist-credentials: false
+
+      - name: Run Semgrep
+        run: semgrep scan --config p/javascript --error
