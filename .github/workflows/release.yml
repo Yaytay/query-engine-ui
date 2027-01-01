@@ -7,6 +7,9 @@ on:
   push:
     tags: [ '*' ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
 
@@ -19,6 +22,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
 
     - name: Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@v7.2.0
@@ -27,15 +32,15 @@ jobs:
         cache: 'npm'
         
     - run: |
-        sed -i 's#<meta name="version" content="" />#<meta name="version" content="'$GITHUB_REF_NAME'" />#' index.html
-        sed -i 's#(UI )#(UI '$GITHUB_REF_NAME')#' src/Home.tsx
+        sed -i 's#<meta name="version" content="" />#<meta name="version" content="'"$GITHUB_REF_NAME"'" />#' index.html
+        sed -i 's#(UI )#(UI '"$GITHUB_REF_NAME"')#' src/Home.tsx
         npm ci 
         npm run build
         npx "@cyclonedx/cyclonedx-npm" --ignore-npm-errors --output-format json --output-file dist/query-engine-ui.cdx.json
         tar -czf build.tar.gz dist
 
     - name: Create release
-      uses: ncipollo/release-action@v1
+      uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
       with:
         artifacts: "build.tar.gz"
         token: ${{ github.token }} 
